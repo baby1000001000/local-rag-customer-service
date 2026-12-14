@@ -123,3 +123,17 @@ embedding（bge-m3）和 Chroma 不受影响，照常跑。
 其他建议：TOP_K 保持 3~4 别加大；回答限长；插电使用、注意散热；
 不要同时开 Docker 等重型软件抢内存；只适合单人学习测试，不适合多人并发对外服务。
 
+### Windows + RTX 4070 + 64GB 内存部署（推荐主力机）
+
+这台机器跑本地客服很宽裕：4070 有 12GB 显存，7B 模型全进显存，
+生成速度约 40~80 token/秒，接近云端体感；14B 也能跑；64GB 内存随便开。
+步骤和 Mac 一样：装 Ollama for Windows、装 Python、pip install、
+python -m scripts.ingest、python -m app.main。模型建议 qwen2.5:7b 起步，
+想效果更好试 qwen2.5:14b（config.py 改 CHAT_MODEL，先 ollama pull）。
+
+不用时一键暂停、释放显存：
+- 启动：.\start.ps1（自动拉起 Ollama，首次自动建索引）
+- 暂停：.\stop.ps1（停客服 + 停 Ollama，显存内存全释放）
+暂停后资料库还在，下次启动不用重建索引。
+注意：Ollama 默认只监听本机，不要把 11434 和 8000 端口暴露到公网。
+
