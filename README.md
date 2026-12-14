@@ -2,6 +2,26 @@
 
 在自己 Mac 上跑的最小智能客服：资料库问答，数据不出本机，不用云服务器，不用 API Key。
 
+## 项目结构
+
+```
+local-rag-customer-service/
+├── app/                  # 核心代码
+│   ├── config.py         #   集中配置：模型、切块、检索参数
+│   ├── rag.py            #   RAG 核心：向量化、切块、检索、生成
+│   └── main.py           #   FastAPI 服务 + 网页聊天框
+├── scripts/              # 工具脚本
+│   ├── ingest.py         #   资料入库（切块 → 向量库）
+│   └── eval.py           #   自测题库，达标检查
+├── docs/                 # 资料库（放你的 .md/.txt 资料）
+│   └── 示例资料.md
+├── tests/                # 自测
+│   └── test_chunk.py
+├── TUTORIAL.md           # 详细搭建教程
+├── README.md             # 本文件
+└── requirements.txt      # Python 依赖
+```
+
 ## 架构
 
 ```
@@ -34,11 +54,11 @@
 1. 把你的资料放进 `docs/`（先用自带示例试通，再换成自己的）。
 2. 建索引（资料变了就重跑）：
    ```bash
-   python ingest.py
+   python -m scripts.ingest
    ```
 3. 启动客服：
    ```bash
-   python app.py
+   python -m app.main
    ```
    浏览器打开 http://127.0.0.1:8000 就能聊天。
 
@@ -65,5 +85,5 @@
 ## 以后升级方向
 
 - 资料多起来：Chroma 换 pgvector（PostgreSQL），或加 rerank 重排
-- 要接微信/网页客服：把 app.py 的接口接到对应渠道
+- 要接微信/网页客服：把 app/main.py 的接口接到对应渠道
 - 想用 Java：同一套思路换 Spring AI + pgvector，流水线不变
