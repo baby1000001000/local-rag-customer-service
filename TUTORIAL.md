@@ -114,3 +114,12 @@ python -m scripts.eval
 独立生产服务、复杂过滤选 Qdrant；千万级以上、要分布式选 Milvus。
 迁移不难：向量可复用，换的是存取层，embedding 模型保持不变即可。
 
+### Intel Mac（如 2018 款 15 寸 i7、16GB 内存、4GB 显存）注意事项
+
+能跑，局限在速度不在容量：Ollama 在 Intel Mac 上基本靠 CPU 推理，
+4GB 独显帮不上大忙。7B 模型约 3~8 token/秒，一条客服回答可能等 20~60 秒；
+建议改用 qwen2.5:3b（app/config.py 改 CHAT_MODEL），速度约翻倍，客服问答够用。
+embedding（bge-m3）和 Chroma 不受影响，照常跑。
+其他建议：TOP_K 保持 3~4 别加大；回答限长；插电使用、注意散热；
+不要同时开 Docker 等重型软件抢内存；只适合单人学习测试，不适合多人并发对外服务。
+
