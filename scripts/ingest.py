@@ -18,10 +18,10 @@ def main() -> None:
     # 先删旧集合再重建：简单粗暴但可靠，资料量小（几千块以内）完全够用；
     # 资料量大了再改增量更新（只处理变化的文件）。
     try:
-        client.delete_collection("kb")
+        client.delete_collection("knowledge_base")
     except Exception:
         pass   # 第一次运行没有旧集合，报错忽略即可
-    col = client.create_collection("kb")   # kb = knowledge base，知识库
+    col = client.create_collection("knowledge_base")   # kb = knowledge base，知识库
 
     total = 0
     for name in sorted(os.listdir(DOCS_DIR)):

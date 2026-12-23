@@ -52,12 +52,12 @@ def chunk(text: str, size: int = CHUNK_SIZE,
 
 def get_collection():
     """
-    打开本地向量库 Chroma，返回名为 kb 的集合（相当于一张表）。
+    打开本地向量库 Chroma，返回名为 knowledge_base 的集合（相当于一张表）。
 
     数据存在项目根目录 chroma_db/ 文件夹里，重启不丢。
     前提：先跑过 python -m scripts.ingest 建好索引，否则这里会报错。
     """
-    return chromadb.PersistentClient(path=DB_DIR).get_collection("kb")
+    return chromadb.PersistentClient(path=DB_DIR).get_collection("knowledge_base")
 
 
 def retrieve(question: str, top_k: int = TOP_K) -> tuple[list[str], list[str]]:
